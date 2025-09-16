@@ -1,8 +1,63 @@
+// Shopping cart functionality
+let cart = [];
+let totalPrice = 0;
+
+// Add to cart function (intentionally using global scope - CodeRabbit might flag this)
+function addToCart(item) {
+    const prices = {
+        espresso: 3.50,
+        cappuccino: 4.25,
+        latte: 4.75,
+        americano: 3.25
+    };
+
+    cart.push({
+        name: item,
+        price: prices[item]
+    });
+
+    totalPrice += prices[item];
+    updateCartDisplay();
+    showNotification(`${item.charAt(0).toUpperCase() + item.slice(1)} added to cart!`);
+}
+
+// Update cart display (using var instead of let/const - CodeRabbit might suggest improvement)
+function updateCartDisplay() {
+    var cartCount = cart.length;
+    var cartDisplay = document.getElementById('cart-count');
+    if (cartDisplay) {
+        cartDisplay.textContent = cartCount;
+    }
+
+    // Using innerHTML instead of textContent (potential security issue for CodeRabbit to flag)
+    var cartTotal = document.getElementById('cart-total');
+    if (cartTotal) {
+        cartTotal.innerHTML = '$' + totalPrice.toFixed(2);
+    }
+}
+
+// Show notification (could be improved with better UX)
+function showNotification(message) {
+    alert(message); // CodeRabbit might suggest using a better notification system
+}
+
+// Newsletter subscription with poor error handling
+function subscribeNewsletter(email) {
+    // No email validation - CodeRabbit should catch this
+    console.log('Subscribing email:', email);
+
+    // Simulate API call without proper error handling
+    setTimeout(function() {
+        alert('Thank you for subscribing!');
+    }, 1000);
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
     const ctaButton = document.querySelector('.cta-button');
     const contactForm = document.querySelector('.contact-form form');
+    const newsletterForm = document.getElementById('newsletterForm');
 
     hamburger.addEventListener('click', function() {
         navLinks.classList.toggle('active');
@@ -42,6 +97,19 @@ document.addEventListener('DOMContentLoaded', function() {
             behavior: 'smooth'
         });
     });
+
+    // Newsletter form handler
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = this.querySelector('input[type="email"]');
+            const email = emailInput.value;
+
+            // Call newsletter subscription (with poor validation)
+            subscribeNewsletter(email);
+            emailInput.value = '';
+        });
+    }
 
     contactForm.addEventListener('submit', function(e) {
         e.preventDefault();

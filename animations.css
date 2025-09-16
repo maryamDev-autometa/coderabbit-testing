@@ -1,0 +1,144 @@
+/* Additional animations and effects */
+
+/* Keyframe animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(139, 69, 19, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(139, 69, 19, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(139, 69, 19, 0);
+    }
+}
+
+/* Animation classes */
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-bounce-in {
+    animation: bounceIn 0.8s ease-out forwards;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Hover effects with potential performance issues (CodeRabbit might suggest improvements) */
+.menu-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    transition: all 0.3s ease;
+    filter: brightness(1.1);
+    box-shadow: 0 20px 40px rgba(139, 69, 19, 0.3);
+}
+
+.review-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Excessive animations that might impact performance */
+.hero-content h2 {
+    background: linear-gradient(45deg, #8B4513, #A0522D, #8B4513);
+    background-size: 300% 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* CSS that could be optimized */
+.newsletter-form input:focus {
+    outline: 3px solid #8B4513;
+    outline-offset: 2px;
+    border: 2px solid #A0522D;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.3);
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+}
+
+/* Potentially problematic CSS (CodeRabbit might flag these) */
+.add-to-cart {
+    /* Using !important (generally not recommended) */
+    color: white !important;
+    background: #8B4513 !important;
+}
+
+/* Non-semantic color names that could be improved */
+.some-element {
+    background-color: red;
+    color: blue;
+    border: 1px solid green;
+}
+
+/* Unnecessary vendor prefixes for modern browsers */
+.gradient-background {
+    background: -webkit-linear-gradient(45deg, #8B4513, #A0522D);
+    background: -moz-linear-gradient(45deg, #8B4513, #A0522D);
+    background: -o-linear-gradient(45deg, #8B4513, #A0522D);
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+}
+
+/* Mobile responsiveness improvements */
+@media (max-width: 768px) {
+    .newsletter-form {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-benefits {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}

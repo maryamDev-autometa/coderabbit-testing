@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bean & Brew - Premium Coffee Experience</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -43,29 +44,33 @@
             <div class="container">
                 <h2>Our Signature Menu</h2>
                 <div class="menu-grid">
-                    <div class="menu-item">
-                        <div class="menu-image"></div>
+                    <div class="menu-item" tabindex="0" role="button" aria-label="Espresso coffee option">
+                        <div class="menu-image" aria-hidden="true"></div>
                         <h3>Espresso</h3>
                         <p>Rich, bold, and perfectly brewed</p>
-                        <span class="price">$3.50</span>
+                        <span class="price" aria-label="Price: $3.50">$3.50</span>
+                        <button class="add-to-cart" onclick="addToCart('espresso')">Add to Cart</button>
                     </div>
-                    <div class="menu-item">
-                        <div class="menu-image"></div>
+                    <div class="menu-item" tabindex="0" role="button" aria-label="Cappuccino coffee option">
+                        <div class="menu-image" aria-hidden="true"></div>
                         <h3>Cappuccino</h3>
                         <p>Creamy foam meets strong espresso</p>
-                        <span class="price">$4.25</span>
+                        <span class="price" aria-label="Price: $4.25">$4.25</span>
+                        <button class="add-to-cart" onclick="addToCart('cappuccino')">Add to Cart</button>
                     </div>
-                    <div class="menu-item">
-                        <div class="menu-image"></div>
+                    <div class="menu-item" tabindex="0" role="button" aria-label="Latte coffee option">
+                        <div class="menu-image" aria-hidden="true"></div>
                         <h3>Latte</h3>
                         <p>Smooth milk with espresso perfection</p>
-                        <span class="price">$4.75</span>
+                        <span class="price" aria-label="Price: $4.75">$4.75</span>
+                        <button class="add-to-cart" onclick="addToCart('latte')">Add to Cart</button>
                     </div>
-                    <div class="menu-item">
-                        <div class="menu-image"></div>
+                    <div class="menu-item" tabindex="0" role="button" aria-label="Americano coffee option">
+                        <div class="menu-image" aria-hidden="true"></div>
                         <h3>Americano</h3>
                         <p>Classic coffee for pure taste lovers</p>
-                        <span class="price">$3.25</span>
+                        <span class="price" aria-label="Price: $3.25">$3.25</span>
+                        <button class="add-to-cart" onclick="addToCart('americano')">Add to Cart</button>
                     </div>
                 </div>
             </div>
@@ -94,6 +99,65 @@
                     </div>
                     <div class="about-image">
                         <div class="coffee-beans-placeholder"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>"The best coffee in town! The atmosphere is cozy and the baristas really know their craft."</p>
+                        <div class="reviewer">
+                            <strong>Sarah Johnson</strong>
+                            <span>Regular Customer</span>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>"I come here every morning for my latte. Consistently excellent quality and friendly service."</p>
+                        <div class="reviewer">
+                            <strong>Mike Chen</strong>
+                            <span>Coffee Enthusiast</span>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>"Perfect place to work remotely. Great WiFi, comfortable seating, and amazing coffee!"</p>
+                        <div class="reviewer">
+                            <strong>Emily Rodriguez</strong>
+                            <span>Freelancer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="newsletter" class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2>Stay Connected</h2>
+                    <p>Subscribe to our newsletter for exclusive offers and coffee updates!</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="newsletter-benefits">
+                        <div class="benefit">
+                            <span class="icon">☕</span>
+                            <p>Weekly coffee tips</p>
+                        </div>
+                        <div class="benefit">
+                            <span class="icon">🎉</span>
+                            <p>Exclusive discounts</p>
+                        </div>
+                        <div class="benefit">
+                            <span class="icon">📅</span>
+                            <p>Event notifications</p>
+                        </div>
                     </div>
                 </div>
             </div>
