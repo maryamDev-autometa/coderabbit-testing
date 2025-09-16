@@ -1,3 +1,5 @@
+# coderabbit-testing
+
 # Bean & Brew - Coffee Shop Landing Page
 
 A modern, responsive landing page for a coffee shop built with HTML, CSS, and JavaScript.
